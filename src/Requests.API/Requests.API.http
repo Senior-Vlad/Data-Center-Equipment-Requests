@@ -1,0 +1,6 @@
+@Requests.API_HostAddress = http://localhost:5134
+
+GET {{Requests.API_HostAddress}}/
+Accept: application/json
+
+###

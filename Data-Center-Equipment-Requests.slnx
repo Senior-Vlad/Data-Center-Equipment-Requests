@@ -1,0 +1,9 @@
+<Solution>
+  <Project Path="tests/Domain.UnitTests/Domain.UnitTests.csproj" Id="3fd638ef-50bd-47aa-84b1-f0757de9a59f" />
+  <Project Path="src/Application/Application.csproj" Id="355a895e-cb69-4974-bbb3-9d8530f1b5bc" />
+  <Project Path="src/Catalog.API/Catalog.API.csproj" />
+  <Project Path="src/Domain/Domain.csproj" />
+  <Project Path="src/Infrastructure/Infrastructure.csproj" />
+  <Project Path="src/Processing.Worker/Processing.Worker.csproj" />
+  <Project Path="src/Requests.API/Requests.API.csproj" />
+</Solution>
