@@ -10,5 +10,10 @@ namespace Infrastructure
         {
             return services.AddSingleton<IRequestRepository, InMemoryRequestRepository>();
         }
+
+        public static IServiceCollection AddCatalogInfrastructure(this IServiceCollection services)
+        {
+            return services.AddSingleton<ICatalogStore, InMemoryCatalogStore>();
+        }
     }
 }

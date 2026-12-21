@@ -1,0 +1,12 @@
+﻿using Application.DTOs;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Application.Port
+{
+    public interface ICatalogStore
+    {
+        Task<CatalogValidationResponse> IsSupportedAsync(string dataCenter, string equipmentType, CancellationToken ct);
+    }
+}
