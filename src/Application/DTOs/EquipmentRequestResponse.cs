@@ -1,9 +1,4 @@
-﻿using Domain;
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Application.DTOs
+﻿namespace Application.DTOs
 {
     public sealed record EquipmentRequestResponse
     {

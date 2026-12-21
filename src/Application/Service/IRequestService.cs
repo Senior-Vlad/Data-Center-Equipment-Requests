@@ -1,11 +1,5 @@
 ﻿using Application.DTOs;
-using Application.Options;
-using Application.Port;
 using Domain;
-using Microsoft.Extensions.Options;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Application.Service
 {
