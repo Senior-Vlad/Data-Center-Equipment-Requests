@@ -5,6 +5,7 @@
         public const string InvalidState= "InvalidState";
         public const string ValidationFailed = "ValidationFailed";
         public const string NotFound = "NotFound";
+        public const string CatalogUnavailable = "CatalogUnavailable";
         public bool IsSuccess { get; }
         public string? ErrorCode { get; }
         public string? ErrorMessage { get; }
