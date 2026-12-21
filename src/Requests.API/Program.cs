@@ -14,6 +14,7 @@ namespace Requests.API
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddOpenApi().AddHealthChecks();
+            builder.Services.AddCatalogHttpClient();
             builder.Services.AddInfrastructure();
             builder.Services.AddScoped<IRequestService, RequestService>();
             

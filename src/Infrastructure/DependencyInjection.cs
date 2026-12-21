@@ -1,6 +1,9 @@
-﻿using Application.Port;
+﻿using Application.Options;
+using Application.Port;
+using Infrastructure.Http;
 using Infrastructure.Persistence;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Options;
 
 namespace Infrastructure
 {
@@ -14,6 +17,16 @@ namespace Infrastructure
         public static IServiceCollection AddCatalogInfrastructure(this IServiceCollection services)
         {
             return services.AddSingleton<ICatalogStore, InMemoryCatalogStore>();
+        }
+
+        public static IServiceCollection AddCatalogHttpClient(this IServiceCollection services)
+        {
+            return services.AddHttpClient<ICatalogClient, HttpCatalogClient>((sp, client) =>
+            {
+                var options = sp.GetRequiredService<IOptions<CatalogApiOptions>>().Value;
+                client.BaseAddress = new Uri(options.BaseUrl);
+                client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+            }).Services;
         }
     }
 }
