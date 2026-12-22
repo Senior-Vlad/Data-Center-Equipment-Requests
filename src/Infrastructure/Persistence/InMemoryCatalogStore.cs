@@ -27,8 +27,9 @@ namespace Infrastructure.Persistence
 
         public Task<CatalogValidationResponse> IsSupportedAsync(string dataCenter, string equipmentType, CancellationToken ct)
         {
+            var fresh = _catalog;
             if (ct.IsCancellationRequested) return Task.FromCanceled<CatalogValidationResponse>(ct);
-            if (!this._catalog.TryGetValue(dataCenter, out var equipment)) return Task.FromResult(new CatalogValidationResponse(false,"The data center doesn't exist."));
+            if (!fresh.TryGetValue(dataCenter, out var equipment)) return Task.FromResult(new CatalogValidationResponse(false,"The data center doesn't exist."));
             else if (!equipment.TryGetValue(equipmentType, out _)) return Task.FromResult(new CatalogValidationResponse(false, "This server is unsupported by the data center."));
             return Task.FromResult(new CatalogValidationResponse(true, null));
         }

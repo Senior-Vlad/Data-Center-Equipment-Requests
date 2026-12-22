@@ -16,7 +16,11 @@ namespace Infrastructure
 
         public static IServiceCollection AddCatalogInfrastructure(this IServiceCollection services)
         {
-            return services.AddSingleton<ICatalogStore, InMemoryCatalogStore>();
+            return services.AddSingleton<ICatalogStore, InMemoryCatalogStore>().AddHttpClient<AzureRetailPricesClient>((sp, client) =>
+            {
+                var options = sp.GetRequiredService<IOptions<CatalogSeedOptions>>().Value;
+                client.Timeout = TimeSpan.FromSeconds(options.TimeoutSeconds);
+            }).Services.AddHostedService<CatalogSeedHostedService>();
         }
 
         public static IServiceCollection AddCatalogHttpClient(this IServiceCollection services)
