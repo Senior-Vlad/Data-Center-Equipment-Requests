@@ -13,6 +13,7 @@ namespace Requests.API.Endpoints
             group.MapPost("", CreateRequestAsync).WithName("CreateRequest");
             group.MapPost("/{id:guid}/submit", SubmitRequestAsync).WithName("SubmitRequest");
             group.MapGet("/{id:guid}", GetRequestByIdAsync).WithName("GetRequestById");
+
             return group;
         }
 
@@ -54,6 +55,7 @@ namespace Requests.API.Endpoints
                 DomainResult.InvalidState => (StatusCodes.Status409Conflict, "Invalid resource state."),
                 DomainResult.ValidationFailed => (StatusCodes.Status400BadRequest, "Resource validation failed."),
                 DomainResult.NotFound => (StatusCodes.Status404NotFound, "Resource not found."),
+                DomainResult.CatalogUnavailable => (StatusCodes.Status503ServiceUnavailable, "Catalog service is unavailable."),
                 _ => (StatusCodes.Status400BadRequest, "Request failed")
             };
 

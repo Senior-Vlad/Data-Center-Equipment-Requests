@@ -14,10 +14,12 @@ namespace Requests.API
             var builder = WebApplication.CreateBuilder(args);
 
             builder.Services.AddOpenApi().AddHealthChecks();
+            builder.Services.AddCatalogHttpClient();
             builder.Services.AddInfrastructure();
             builder.Services.AddScoped<IRequestService, RequestService>();
             
             builder.Services.AddOptions<RequestLimitsOptions>().Bind(builder.Configuration.GetSection(RequestLimitsOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();
+            builder.Services.AddOptions<CatalogApiOptions>().Bind(builder.Configuration.GetSection(CatalogApiOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();
             //branches, prq
             builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context => 
             {
@@ -27,9 +29,10 @@ namespace Requests.API
                 {
                     context.ProblemDetails.Extensions["errorCode"] = context.ProblemDetails.Status switch
                     {
+                        503 => "CatalogUnavailable",
                         500 => "InternalError",
                         404 => "NotFound",
-                        400 => "ValidationError",
+                        400 => "ValidationFailed",
                         _ => "RequestError"
                     };
                 }
