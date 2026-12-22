@@ -10,6 +10,7 @@ namespace Catalog.API.Endpoints
         {
             var group = app.MapGroup("/catalog").WithTags("Catalog");
             group.MapGet("/validate", GetValidateAsync).WithName("GetValidateAsync");
+            group.MapGet("/regions", GetRegionsAsync).WithName("GetCatalogRegions");
             return group;
         }
 
@@ -23,6 +24,11 @@ namespace Catalog.API.Endpoints
             var result = await store.IsSupportedAsync(dataCenter.Trim(), equipmentType.Trim(), ct);
 
             return TypedResults.Ok(result);
-        } 
+        }
+
+        private static async Task<Results<Ok<IReadOnlyDictionary<string, int>>, ProblemHttpResult>> GetRegionsAsync(ICatalogStore store, CancellationToken ct)
+        {
+            return TypedResults.Ok(await store.GetRegionSummaryAsync(ct));
+        }
     }
 }

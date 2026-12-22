@@ -20,7 +20,7 @@ namespace Requests.API
             
             builder.Services.AddOptions<RequestLimitsOptions>().Bind(builder.Configuration.GetSection(RequestLimitsOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();
             builder.Services.AddOptions<CatalogApiOptions>().Bind(builder.Configuration.GetSection(CatalogApiOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();
-            //branches, prq
+            
             builder.Services.AddProblemDetails(options => options.CustomizeProblemDetails = context => 
             {
                 context.ProblemDetails.Extensions["correlationId"] = context.HttpContext.Items[CorrelationIdMiddleware.ItemKey] ?? context.HttpContext.TraceIdentifier;

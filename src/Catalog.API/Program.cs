@@ -1,3 +1,4 @@
+using Application.Options;
 using Catalog.API.Endpoints;
 using Infrastructure;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
@@ -14,6 +15,8 @@ namespace Catalog.API
             builder.Services.AddHealthChecks();
             builder.Services.AddCatalogInfrastructure();
             builder.Services.AddProblemDetails();
+
+            builder.Services.AddOptions<CatalogSeedOptions>().Bind(builder.Configuration.GetSection(CatalogSeedOptions.SectionName)).ValidateDataAnnotations().ValidateOnStart();
 
             var app = builder.Build();
             app.UseExceptionHandler();
