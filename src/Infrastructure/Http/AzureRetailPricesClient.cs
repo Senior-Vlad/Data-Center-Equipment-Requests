@@ -17,7 +17,7 @@ namespace Infrastructure.Http
             {
                 var normalizedRegion = region.Trim().ToLowerInvariant();
                 var skus = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-                string? nextUrl = $"{_options.Value.RetailPricesBaseUrl}?$filter={Uri.EscapeDataString($"serviceName eq 'Virtual Machines' and armRegionName eq '{normalizedRegion}' and priceType eq 'Consumption'")}";//ex
+                string? nextUrl = $"{_options.Value.RetailPricesBaseUrl}?$filter={Uri.EscapeDataString($"serviceName eq 'Virtual Machines' and armRegionName eq '{normalizedRegion}' and priceType eq 'Consumption'")}";
                 var pageCount = 0;
                 while(!string.IsNullOrWhiteSpace(nextUrl) && pageCount < _options.Value.MaxPagesPerRegion)
                 {
